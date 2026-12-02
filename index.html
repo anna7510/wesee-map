@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeSee · 안암동 인터랙티브 맵</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- 1. 배경: 하늘 그라데이션 + 별 (3D 캔버스 뒤) -->
+  <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+
+  <!-- 2. 3D 맵: main.js가 이 안에 WebGL 캔버스와 라벨 레이어를 넣습니다 -->
+  <div id="map" aria-label="안암동 3D 지도"></div>
+
+  <!-- 3. 화면 가장자리 어둡게 (Figma 대시보드의 비네팅) -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 4. UI: 1728×1117 Figma 프레임 그대로 배치하고, 화면 크기에 맞춰 통째로 확대/축소 -->
+  <div id="ui-viewport">
+    <div id="ui">
+
+      <img class="logo" src="./assets/logo-wesee.png" alt="WeSee" width="82" height="19">
+
+      <nav class="sidebar" aria-label="메뉴">
+        <button class="nav-item is-active" data-nav="wishes"><img src="./assets/icons/nav-wishes.png" alt="" width="32" height="32"><span>Wishes</span></button>
+        <button class="nav-item" data-nav="layer"><img src="./assets/icons/nav-layer.png" alt="" width="32" height="32"><span>Layer map</span></button>
+        <button class="nav-item" data-nav="cctv"><img src="./assets/icons/nav-cctv.png" alt="" width="32" height="32"><span>CCTV map</span></button>
+        <button class="nav-item" data-nav="notification"><img src="./assets/icons/nav-bell.png" alt="" width="32" height="32"><span>Notification</span></button>
+      </nav>
+
+      <div class="status-bar">
+        <span class="weather"><span>Seoul</span><span id="clock">15°C, 07:39 PM</span></span>
+        <button class="profile" aria-label="프로필"><img src="./assets/icons/profile.png" alt="" width="48" height="48"></button>
+      </div>
+
+      <h1 class="headline"><span class="muted">Welcome back,</span> <span id="user-name">Seojin</span>!<br>Wishlist has been updated.</h1>
+
+      <div class="region-tabs" role="tablist" aria-label="구역"></div>
+
+      <section class="card-row" aria-label="위험 리포트"></section>
+
+      <form class="chat-bar" autocomplete="off">
+        <button type="button" class="chat-icon" aria-label="사진 추가"><img src="./assets/icons/chat-plus.png" alt="" width="40" height="40"></button>
+        <input name="q" class="chat-input" aria-label="WeSee에게 묻기"
+               placeholder="Inquire about alerts and hazard data with WeSee.">
+        <span class="chat-placeholder" aria-hidden="true">Inquire about alerts and hazard data with <b>WeSee.</b></span>
+        <button type="button" class="chat-icon" aria-label="음성 입력"><img src="./assets/icons/chat-mic.png" alt="" width="40" height="40"></button>
+      </form>
+
+      <div class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

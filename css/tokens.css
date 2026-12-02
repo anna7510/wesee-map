@@ -1,0 +1,69 @@
+/* WeSee 디자인 시스템 — tokens.json에서 생성. 값을 직접 쓰지 말고 이 변수만 사용 */
+
+:root {
+  --ground-900: #202020;
+  --ground-800: #282828;
+  --ground-700: #363939;
+  --ink: #ffffff;
+  --ink-muted: rgba(255,255,255,0.7);
+  --ink-subtle: rgba(255,255,255,0.5);
+  --ink-label: #f7f7f7;
+  --glass-fill: rgba(255,255,255,0.25);
+  --glass-fill-end: rgba(40,40,40,0.1);
+  --glass-sheen: rgba(239,239,239,0.2);
+  --glass-border: rgba(255,255,255,0.2);
+  --glass-border-subtle: rgba(104,104,104,0.2);
+  --label-fill-top: rgba(255,255,255,0.38);
+  --label-fill-bottom: rgba(255,255,255,0.2);
+  --brand-cyan: #00c8ff;
+  --brand-cyan-deep: #00485c;
+  --marker-blue: #00b1ff;
+  --marker-highlight: #e0fcff;
+  --chip-cyan: rgba(0,200,255,0.8);
+  --risk-high: #e14040;
+  --risk-mid: #b0e43e;
+  --risk-low: #4ae442;
+  --mist-teal: #4d6468;
+  --mist-sage: #85a8a1;
+  --sidebar-fill: rgba(0,0,0,0.5);
+  --map-building: #d8d8d8;
+  --map-terrain: #797979;
+  --map-district: #656565;
+  --map-route: #4a6a72;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-48: 48px;
+
+  --radius-chip: 5px;
+  --radius-label: 11.5px;
+  --radius-button: 26px;
+  --radius-input: 27px;
+  --radius-card: 33px;
+  --radius-panel: 50px;
+  --radius-round: 100px;
+
+  --shadow-card-inset: inset 0px 40px 30px 0px rgba(0,0,0,0.15);
+  --shadow-sheen-neutral: inset 0px 40px 30px 0px rgba(0,0,0,0.65), inset 0px -40px 10px 0px #ffffff, inset 0px 40px 10px -40px rgba(255,172,172,0.25);
+  --shadow-sheen-primary: inset 0px 40px 30px 0px #00485c, inset 0px -40px 10px 0px #ffffff, inset 0px 40px 10px -40px rgba(0,0,0,0.25);
+  --shadow-sheen-toast: inset 0px 40px 30px 0px rgba(40,40,40,0.25), inset 0px -40px 10px 0px #ffffff, inset 0px 40px 10px -40px rgba(40,40,40,0.25);
+  --shadow-label-glow: 1px 2px 8px 0px rgba(255,255,255,0.25);
+
+  --blur-label: 2.5px;
+  --sheen-opacity: 0.5;
+
+  --font-sans: "Roboto Flex", "Pretendard", system-ui, sans-serif;
+}
+
+.text-display { font-family: var(--font-sans); font-size: 44px; line-height: 52px; font-weight: 500; letter-spacing: -0.66px; }
+.text-metric { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.32px; }
+.text-title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 700; }
+.text-input { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 400; }
+.text-badge { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 400; letter-spacing: -0.5px; }
+.text-button { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 600; letter-spacing: -0.4px; }
+.text-label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: -0.35px; }
+.text-caption { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: 0.026px; }
+.text-chip { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 400; letter-spacing: 0.055px; }

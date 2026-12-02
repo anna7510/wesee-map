@@ -1,0 +1,225 @@
+/* WeSee 대시보드 — Figma 「UI 시스템_Dashboard」 기준
+   좌표·크기는 1728×1117 프레임 값 그대로입니다. 색·모서리·그림자는 tokens.css 변수만 씁니다. */
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--ground-800);
+  font-family: var(--font-sans); color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- 배경 레이어 ---------- */
+.sky {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(77,100,104,0.55) 0%, rgba(77,100,104,0.18) 22%, rgba(40,40,40,0) 42%),
+    var(--ground-800);
+}
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+
+#map { position: fixed; inset: 0; z-index: 1; }
+#map canvas { display: block; }
+#map .label-layer { position: absolute; inset: 0; pointer-events: none; }
+
+.vignette {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20,20,20,0.55) 0%, rgba(20,20,20,0) 18%),
+    linear-gradient(0deg, rgba(32,32,32,0.85) 0%, rgba(32,32,32,0) 30%);
+}
+
+/* ---------- UI 프레임 (1728×1117, 화면 크기에 맞춰 scale) ---------- */
+#ui-viewport { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+#ui {
+  position: absolute; left: 0; top: 0; width: 1728px; height: 1117px;
+  transform-origin: 0 0;
+}
+#ui > * { pointer-events: auto; }
+#ui > .toast { pointer-events: none; }
+
+/* 로고 · 상태바 */
+.logo { position: absolute; left: 34px; top: 34px; }
+.status-bar { position: absolute; right: 24px; top: 20px; display: flex; align-items: center; gap: 15px; }
+.weather { display: flex; gap: 20px; font-size: 16px; line-height: 24px; color: rgba(255,255,255,0.8); }
+.profile { width: 32px; height: 32px; position: relative; }
+.profile img { position: absolute; left: -8px; top: -8px; }
+
+/* 사이드바 */
+.sidebar {
+  position: absolute; left: 10px; top: 74px; width: 192px; height: 969px;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, var(--sidebar-fill) 0%, rgba(40,40,40,0) 100%);
+  padding-top: 48px; display: flex; flex-direction: column; gap: 30px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 15px; margin-left: 24px; width: 150px;
+  font-size: 16px; line-height: 24px; text-align: left; opacity: 0.72; transition: opacity .2s;
+}
+.nav-item:hover, .nav-item.is-active { opacity: 1; }
+.nav-item.is-active span { font-weight: 600; }
+.nav-item img { flex: none; border-radius: var(--radius-round); }
+
+/* 헤드라인 */
+.headline {
+  position: absolute; left: 248px; top: 122px; margin: 0;
+  font-size: 44px; line-height: 52px; font-weight: 500; letter-spacing: -0.66px;
+  pointer-events: none;
+}
+.headline .muted { color: var(--ink-muted); }
+
+/* 구역 탭 (Figma 대시보드 첫 화면의 Gangnam/Seocho… 자리) */
+.region-tabs { position: absolute; right: 24px; top: 130px; display: flex; gap: 30px; }
+.region-tab {
+  font-size: 24px; line-height: 32px; font-weight: 700; white-space: nowrap;
+  color: rgba(255,255,255,0.9); opacity: 0.25; transition: opacity .25s;
+}
+.region-tab:hover { opacity: 0.5; }
+.region-tab.is-active { color: rgba(255,255,255,0.7); opacity: 1; }
+
+/* ---------- 위험 카드 행 ---------- */
+.card-row {
+  position: absolute; left: 248px; right: 0; top: 813px; height: 170px;
+  display: flex; gap: var(--space-20); overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; padding-right: 48px;
+}
+.card-row::-webkit-scrollbar { display: none; }
+
+.hazard-card {
+  position: relative; flex: none; width: 372px; height: 166px; text-align: left;
+  padding: 24px 23px; border-radius: var(--radius-card);
+  border: 1.5px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-fill) 0%, var(--glass-fill-end) 100%);
+  box-shadow: var(--shadow-card-inset);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: border-color .25s, transform .25s, background .25s;
+}
+.hazard-card:hover { transform: translateY(-4px); }
+.hazard-card.is-active { border-color: rgba(0,200,255,0.75); }
+.hazard-card h3 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; }
+.hazard-card .place { margin: 2px 0 0; font-size: 13px; line-height: 20px; letter-spacing: 0.026px; }
+.hazard-card .metric { position: absolute; left: 23px; bottom: 23px; display: flex; align-items: baseline; gap: 10px; }
+.hazard-card .metric b { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.32px; }
+.hazard-card .metric span { font-size: 13px; line-height: 20px; }
+.hazard-card .badge { position: absolute; right: 15px; top: 15px; z-index: 1; }
+.hazard-card .type-icon { position: absolute; right: 15px; top: 50px; width: 41px; height: 41px; filter: drop-shadow(0 4px 8px rgba(0,177,255,0.35)); }
+
+/* 위험도 배지 (Figma의 광택 원) */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 41px; height: 41px; border-radius: var(--radius-round);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.5px; color: var(--ink);
+  box-shadow: inset 0 6px 8px rgba(255,255,255,0.28), inset 0 -6px 10px rgba(0,0,0,0.18), 0 6px 14px rgba(0,0,0,0.25);
+}
+.badge--high { background: var(--risk-high); }
+.badge--mid  { background: var(--risk-mid); }
+.badge--low  { background: var(--risk-low); }
+
+/* ---------- 입력창 ---------- */
+.chat-bar {
+  position: absolute; left: 50%; bottom: 49px; width: 704px; height: 54px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 0 7px 0 17px;
+  border-radius: var(--radius-input); border: 1px solid var(--glass-border-subtle);
+  background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 24px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.chat-icon { flex: none; width: 40px; height: 40px; border-radius: var(--radius-round); }
+.chat-icon:hover { background: rgba(255,255,255,0.08); }
+.chat-input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink);
+  font: 400 20px/28px var(--font-sans); padding: 0 8px; position: relative; z-index: 1;
+}
+.chat-input::placeholder { color: transparent; }
+.chat-placeholder {
+  position: absolute; left: 65px; top: 13px; pointer-events: none;
+  font-size: 20px; line-height: 28px; color: var(--ink-subtle); white-space: nowrap;
+}
+.chat-placeholder b { font-weight: 400; color: rgba(255,255,255,0.84); }
+.chat-input:focus ~ .chat-placeholder,
+.chat-input:not(:placeholder-shown) ~ .chat-placeholder { display: none; }
+
+/* ---------- 토스트 (WeSee 응답, 로딩 상태) ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 324px; width: 704px; min-height: 0; margin-left: -352px;
+  padding: 18px 24px; border-radius: var(--radius-card);
+  border: 0.7px solid var(--glass-border-subtle);
+  background: rgba(60,62,62,0.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  font-size: 16px; line-height: 24px;
+  opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s;
+}
+.toast.is-visible { opacity: 1; transform: none; }
+.toast b { font-weight: 700; }
+.toast .meta { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+
+/* ---------- 3D 위의 라벨 (CSS2DRenderer) ---------- */
+.map-label {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding-bottom: 4px; pointer-events: auto; cursor: pointer;
+  transition: opacity .3s;
+}
+.map-label img { width: 41px; height: 41px; filter: drop-shadow(0 4px 10px rgba(0,177,255,0.45)); transition: transform .25s; }
+.map-label:hover img, .map-label.is-active img { transform: scale(1.15); }
+.map-label .pill {
+  display: inline-flex; align-items: center; height: 23px; padding: 0 var(--space-16);
+  border-radius: var(--radius-label);
+  background: linear-gradient(180deg, var(--label-fill-top) 0%, var(--label-fill-bottom) 100%);
+  backdrop-filter: blur(var(--blur-label)); -webkit-backdrop-filter: blur(var(--blur-label));
+  box-shadow: var(--shadow-label-glow);
+  font-size: 14px; line-height: 20px; letter-spacing: -0.35px; color: var(--ink-label); white-space: nowrap;
+}
+.map-label.is-active .pill { background: linear-gradient(180deg, rgba(0,200,255,0.75), rgba(0,200,255,0.45)); }
+.map-labels-hidden .map-label { opacity: 0; pointer-events: none; }
+
+.building-tag {
+  margin-bottom: 8px; pointer-events: none;
+  padding: 4px 12px; border-radius: var(--radius-label);
+  background: rgba(0,200,255,0.8); color: var(--ink);
+  font-size: 13px; line-height: 18px; white-space: nowrap;
+}
+
+/* 화면이 좁을 때: 구역 탭을 헤드라인 아래로 */
+#ui.is-narrow .region-tabs { right: auto; left: 248px; top: 250px; gap: 24px; }
+#ui.is-narrow .region-tab { font-size: 20px; }
+
+/* ---------- 지도 위에 뜨는 위험 카드 (Figma 'Hazard Reported' 카드) ---------- */
+.float-card {
+  position: relative; width: 300px; padding: 18px 20px 20px; margin-bottom: 86px;
+  border-radius: 28px; border: 1.5px solid var(--glass-border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(60,60,60,0.35) 100%);
+  box-shadow: var(--shadow-card-inset), 0 18px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: var(--ink); pointer-events: auto;
+  opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s;
+}
+.float-card.is-in { opacity: 1; transform: none; }
+.float-card::after { /* 카드에서 마커로 내려오는 꼬리 */
+  content: ""; position: absolute; left: 50%; bottom: -86px; width: 1px; height: 78px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+}
+.float-card .float-kicker { margin: 0 0 2px; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.float-card h3 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; padding-right: 48px; }
+.float-card .place { margin: 2px 0 18px; font-size: 13px; line-height: 20px; }
+.float-card .metric { display: flex; align-items: baseline; gap: 10px; }
+.float-card .metric b { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.32px; }
+.float-card .metric span { font-size: 13px; line-height: 20px; }
+.float-card .badge { position: absolute; right: 16px; top: 16px; }
+.float-close {
+  position: absolute; right: 18px; bottom: 16px; width: 28px; height: 28px; border-radius: var(--radius-round);
+  font-size: 18px; line-height: 28px; color: var(--ink-muted); background: rgba(255,255,255,0.08);
+}
+.float-close:hover { background: rgba(255,255,255,0.18); color: var(--ink); }
+
+/* ---------- CCTV 마커 ---------- */
+.cctv-marker { position: relative; pointer-events: auto; width: 32px; height: 32px; border-radius: var(--radius-round);
+  box-shadow: 0 0 0 4px rgba(0,200,255,0.18), 0 4px 10px rgba(0,0,0,0.4); animation: cctv-in .4s ease-out; }
+.cctv-marker img { display: block; width: 32px; height: 32px; border-radius: var(--radius-round); }
+.cctv-marker.is-active, .cctv-marker:hover { box-shadow: 0 0 0 4px rgba(0,200,255,0.6), 0 4px 10px rgba(0,0,0,0.4); }
+.cctv-tip { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); white-space: nowrap;
+  padding: 3px 10px; border-radius: var(--radius-chip); background: var(--chip-cyan); font-size: 11px; line-height: 16px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; }
+.cctv-marker:hover .cctv-tip, .cctv-marker.is-active .cctv-tip { opacity: 1; }
+@keyframes cctv-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cctv-marker { animation: none; } .float-card { transition: none; } }
